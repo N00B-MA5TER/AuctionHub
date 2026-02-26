@@ -1,0 +1,23 @@
+# Use lightweight Node image
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code
+COPY . .
+
+# Build production bundle
+RUN npm run build
+
+# Expose preview port
+EXPOSE 5173
+
+# Serve production build
+CMD ["npm", "run", "preview", "--", "--host"]
